@@ -388,6 +388,28 @@ footer .legal{display:flex;justify-content:space-between;padding-top:28px;font-s
 .mmenu .x{position:absolute;top:20px;right:20px;border-color:#3a3631}
 
 /* toast */
+.orden{position:fixed;inset:0;z-index:110;background:var(--paper);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.orden.on{opacity:1;visibility:visible;transition:opacity .4s}
+.orden .in{max-width:620px;margin:0 auto;padding:40px 22px 70px}
+.orden .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.orden .top img{height:22px}
+.orden .x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;cursor:pointer;color:inherit}
+.orden .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.orden h1{font-size:clamp(34px,6vw,50px);font-weight:300;line-height:1.05;margin:10px 0 8px}.orden h1 em{font-family:var(--serif)}
+.orden .lead{color:var(--muted);font-size:14.5px;margin:0 0 26px}
+.orden .tot{display:flex;justify-content:space-between;align-items:baseline;border:1px solid var(--ink);padding:20px 22px;margin-bottom:26px}
+.orden .tot span{font-size:11px;letter-spacing:.2em;text-transform:uppercase}.orden .tot b{font-size:32px;font-weight:400}
+.orden h5{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:28px 0 12px;font-weight:500}
+.orden .dato{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.orden .dato small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.orden .dato b{font-weight:500;font-size:15.5px;word-break:break-all}
+.orden .cp{flex:none;border:1px solid var(--ink);background:none;color:inherit;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;cursor:pointer;min-width:84px}
+.orden .cp.ok{background:var(--ink);color:var(--paper)}
+.orden .oit{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:14.5px;border-bottom:1px solid var(--line)}
+.orden .env{font-size:14.5px;line-height:1.7}
+.orden .acc{display:grid;gap:10px;margin-top:30px}
+.orden .btn2{display:block;text-align:center;border:1px solid var(--ink);padding:15px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:none;color:inherit;cursor:pointer;font-family:inherit}
+.orden .wa{background:#25D366;border-color:#25D366;color:#fff}
+.orden .nota{font-size:13px;color:var(--muted);line-height:1.6;margin-top:16px}
 .toast{position:fixed;left:50%;bottom:32px;z-index:120;background:var(--ink);color:var(--paper);padding:16px 26px;font-size:13px;letter-spacing:.04em;transform:translate(-50%,calc(100% + 60px));visibility:hidden;transition:transform .7s var(--ease),visibility 0s .7s;display:flex;gap:16px;align-items:center;white-space:nowrap}
 .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .7s var(--ease)}
 .toast button{font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:2px}
@@ -969,7 +991,7 @@ function checkout(){const t=totales();if(!t.ids.length)return;const v=k=>(CK[k]|
     <h5>Medio de pago</h5>
     <div class="pay">
       <label><input type="radio" name="pago" value="mp" checked><span><b>Mercado Pago <span class="mpb">MP</span></b><small>Tarjeta de crédito en ${TIENDA.cuotas} cuotas sin interés, débito o dinero en cuenta</small></span><span class="amt">${fmt(t.li)}</span></label>
-      <label><input type="radio" name="pago" value="tr"><span><b>Transferencia</b><small>${Math.round((1-t.ef/t.li)*100)}% off — dinero en cuenta de Mercado Pago, transferencia o efectivo (sin tarjeta)</small></span><span class="amt">${fmt(t.ef)}</span></label>
+      <label><input type="radio" name="pago" value="tr"><span><b>Transferencia</b><small>${Math.round((1-t.ef/t.li)*100)}% off — transferí desde cualquier banco o billetera virtual</small></span><span class="amt">${fmt(t.ef)}</span></label>
     </div></div>`;
   if(CK.corr==="Villa María")$("#ck_corr").value="Villa María";
   const vm=()=>{const on=$("#ck_corr").value==="Villa María";$("#vmNote").style.display=on?"":"none";$("#ckEnvH").textContent=on?"Entrega en Villa María":"Envío gratis a sucursal";$("#envCA").style.display=on?"none":""};
@@ -993,7 +1015,7 @@ function checkout(){const t=totales();if(!t.ids.length)return;const v=k=>(CK[k]|
   $("#cFoot").innerHTML=`<div class="cfoot"><div class="trow"><span>Total a pagar</span><b id="ckTot">${fmt(t.li)}</b></div><div class="trow s" id="ckSub"><span>${TIENDA.cuotas} cuotas sin interés de</span><span>${fmt(Math.round(t.li/TIENDA.cuotas))}</span></div>
     <button class="btn block" id="ckGo" style="margin-top:18px">Pagar con Mercado Pago <span class="ar">→</span></button></div>`;
   $$("[name=pago]").forEach(r=>r.onchange=()=>{const mp=$("[name=pago]:checked").value==="mp";$("#ckTot").textContent=fmt(mp?t.li:t.ef);
-    $("#ckSub").style.display=mp?"":"none";$("#ckGo").innerHTML=(mp?"Pagar con Mercado Pago":"Pagar por transferencia en Mercado Pago")+' <span class="ar">→</span>'});
+    $("#ckSub").style.display=mp?"":"none";$("#ckGo").innerHTML=(mp?"Pagar con Mercado Pago":"Confirmar pedido")+' <span class="ar">→</span>'});
   $("#ckGo").onclick=confirmar;$("#cPanel .pbody").scrollTop=0}
 async function confirmar(){const t=totales();const VM=$("#ck_corr").value==="Villa María";let ok=true;
   const man=$("#ck_sucTxt").style.display!=="none";
@@ -1004,6 +1026,7 @@ async function confirmar(){const t=totales();const VM=$("#ck_corr").value==="Vil
   try{localStorage.setItem("ff_ck",JSON.stringify(CK))}catch(e){}
   if(!ok){toast("<span>Completá los datos marcados</span>");return}
   const mp=$("[name=pago]:checked").value==="mp";const total=mp?t.li:t.ef;
+  if(!mp){crearOrden(t);return}
   let m=`¡Hola FF Perfumería!\nQuiero confirmar esta compra:\n\n*Pedido*\n`;
   t.ids.forEach(k=>{const p=PRODUCTOS[k];m+=`• ${cart[k]} × ${p.nombre} (${p.marca}) — ${fmt((mp?lista(p):p.precio)*cart[k])}\n`});
   m+=`\n*Total: ${fmt(total)}*\nPago: ${mp?`Mercado Pago — ${TIENDA.cuotas} cuotas sin interés de ${fmt(Math.round(total/TIENDA.cuotas))}`:"Transferencia por Mercado Pago"}\n\n${VM?"*Entrega en Villa María — la coordinamos por acá*":"*Envío gratis a sucursal de Correo Argentino*"}\n${CK.nom} · DNI ${CK.dni}\nTel: ${CK.tel}${CK.mail?"\nEmail: "+CK.mail:""}\n${VM?CK.loc:`Retira en: ${CK.suc}\n${CK.loc}, ${CK.prov}`}`;
@@ -1083,6 +1106,58 @@ function cursor(){const c=$("#cursor");if(!matchMedia("(hover:hover)").matches)r
 function bindCursor(){const c=$("#cursor");$$("[data-cursor]").forEach(el=>{if(el._cb)return;el._cb=1;el.addEventListener("mouseenter",()=>c.classList.add("big"));el.addEventListener("mouseleave",()=>c.classList.remove("big"))})}
 function magnetic(){if(!matchMedia("(hover:hover)").matches)return;$$("[data-mag]").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener("mouseleave",()=>b.style.transform="")})}
 
+/* ---------- Orden de pago por transferencia ---------- */
+const TRANSF=[["Titular","Flavia Milagros Bergero"],["CUIT/CUIL","27-42382850-7"],["CVU","0000003100069483933908"],["Alias","ffperfumeria"],["Banco","Mercado Pago"]];
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d=x=>JSON.parse(decodeURIComponent(escape(atob(x.replace(/-/g,"+").replace(/_/g,"/")))));
+const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const linkOrden=o=>location.origin+location.pathname+"#orden="+b64e(o);
+function crearOrden(t){const VM=CK.corr==="Villa María";
+  const o={n:"FF-"+Date.now().toString(36).toUpperCase().slice(-6),f:Date.now(),
+    i:t.ids.map(k=>[PRODUCTOS[k].nombre,PRODUCTOS[k].marca,cart[k],PRODUCTOS[k].precio]),t:t.ef,
+    c:{nom:CK.nom,dni:CK.dni,tel:CK.tel,mail:CK.mail||"",vm:VM?1:0,prov:VM?"":CK.prov,loc:CK.loc,suc:VM?"":CK.suc}};
+  try{localStorage.setItem("ff_orden",JSON.stringify(o))}catch(e){}
+  cart={};save();updCart();closeAll(true);
+  history.pushState(null,"","#orden="+b64e(o));verOrden(o)}
+function msgComprobante(o){const c=o.c;let m=`¡Hola FF Perfumería! Te envío el comprobante de transferencia.\n\n*Pedido ${o.n}*\n`;
+  o.i.forEach(([n,mc,q,pr])=>{m+=`• ${q} × ${n} (${mc}) — ${fmt(pr*q)}\n`});
+  m+=`\n*Total transferido: ${fmt(o.t)}*\n\n*Mis datos*\n${c.nom} · DNI ${c.dni}\nTel: ${c.tel}${c.mail?"\nEmail: "+c.mail:""}\n`;
+  m+=c.vm?"Entrega en Villa María (la coordinamos por acá)":`Envío a sucursal de Correo Argentino\nRetira en: ${c.suc}\n${c.loc}, ${c.prov}`;
+  return m+`\n\nOrden: ${linkOrden(o)}\n\n(Adjunto el comprobante)`}
+function verOrden(o){const c=o.c;let el=$("#orden");if(!el){el=document.createElement("div");el.id="orden";el.className="orden";document.body.appendChild(el)}
+  const fecha=new Date(o.f).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"});
+  el.innerHTML=`<div class="in"><div class="top"><span class="eyebrow">FF Perfumería</span><button class="x" aria-label="Cerrar" id="oX">×</button></div>
+    <span class="eyebrow">Pedido ${esc(o.n)} · ${fecha}</span>
+    <h1>Tu pedido está <em>reservado</em></h1>
+    <p class="lead">Transferí el total desde cualquier banco o billetera virtual y después envianos el comprobante por WhatsApp.</p>
+    <div class="tot"><span>Total a transferir</span><b>${fmt(o.t)}</b></div>
+    <h5>Datos para transferir</h5>
+    ${TRANSF.map(([k,v])=>`<div class="dato"><div><small>${k}</small><b>${v}</b></div><button class="cp" data-cp="${v}">Copiar</button></div>`).join("")}
+    <div class="dato"><div><small>Monto</small><b>${fmt(o.t)}</b></div><button class="cp" data-cp="${o.t}">Copiar</button></div>
+    <div class="acc"><a class="btn2 wa" href="${wa(msgComprobante(o))}" target="_blank" rel="noopener">Enviar comprobante →</a></div>
+    <h5>Tu pedido</h5>
+    ${o.i.map(([n,mc,q,pr])=>`<div class="oit"><span>${q} × ${esc(n)} <small style="color:var(--muted)">${esc(mc)}</small></span><span>${fmt(pr*q)}</span></div>`).join("")}
+    <div class="oit"><b style="font-weight:500">Total por transferencia (20% off)</b><b style="font-weight:500">${fmt(o.t)}</b></div>
+    <h5>Envío</h5>
+    <div class="env">${c.vm?"Entrega en <b>Villa María</b> — la coordinamos por WhatsApp.":`Envío gratis a sucursal de Correo Argentino<br><b>${esc(c.suc)}</b><br>${esc(c.loc)}, ${esc(c.prov)}`}</div>
+    <h5>Tus datos</h5>
+    <div class="env">${esc(c.nom)} · DNI ${esc(c.dni)}<br>Tel: ${esc(c.tel)}${c.mail?"<br>"+esc(c.mail):""}</div>
+    <div class="acc"><button class="btn2" id="oLink">Copiar link de esta orden</button><button class="btn2" id="oCambiar">Cambiar medio de pago</button></div>
+    <p class="nota">Guardá este link para volver a ver tu orden cuando quieras. Apenas recibimos el comprobante preparamos tu envío.</p></div>`;
+  el.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>copiar(b.dataset.cp,b));
+  $("#oLink").onclick=e=>copiar(linkOrden(o),e.currentTarget,"Link copiado");
+  $("#oX").onclick=cerrarOrden;
+  $("#oCambiar").onclick=()=>{cart={};o.i.forEach(([n,,q])=>{const p=PRODUCTOS.find(x=>x.nombre===n);if(p)cart[p.id]=q});save();cerrarOrden();
+    if(!Object.keys(cart).length){toast("<span>Esos perfumes ya no están disponibles</span>");return}
+    openCart();checkout();const r=$("[name=pago][value=mp]");if(r){r.checked=true;r.onchange&&r.onchange()}};
+  el.scrollTop=0;el.classList.add("on");document.body.classList.add("lock")}
+function cerrarOrden(){const el=$("#orden");if(el)el.classList.remove("on");document.body.classList.remove("lock");
+  if(location.hash.startsWith("#orden="))history.replaceState(null,"",location.pathname+location.search)}
+function copiar(txt,btn,ok="Copiado"){const fin=()=>{const v=btn.textContent;btn.textContent=ok;btn.classList.add("ok");setTimeout(()=>{btn.textContent=v;btn.classList.remove("ok")},1800)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(String(txt)).then(fin,()=>{prompt("Copiá:",txt)});
+  else{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");fin()}catch(e){prompt("Copiá:",txt)}a.remove()}}
+function ordenDesdeLink(){const h=location.hash;if(!h.startsWith("#orden="))return;try{verOrden(b64d(h.slice(7)))}catch(e){}}
+addEventListener("hashchange",()=>{if(location.hash.startsWith("#orden="))ordenDesdeLink();else{const el=$("#orden");if(el&&el.classList.contains("on")){el.classList.remove("on");document.body.classList.remove("lock")}}});
 function retornoMP(){const h=new URLSearchParams(location.hash.slice(1));const est=h.get("pago");if(!est)return;
   let m="";try{m=localStorage.getItem("ff_ultimo")||""}catch(e){}const ref=h.get("ref")||"";
   history.replaceState(null,"",location.pathname+location.search);
@@ -1099,7 +1174,7 @@ async function stockVivo(){try{const r=await fetch("/api/stock",{signal:AbortSig
   TODOS.forEach(p=>{const f=st[p.nombre.toLowerCase()];if(!f)return;p.stock=f.stock;if(f.precio&&p.marca!=="Gilden"){if(p.precioNormal){p.precioNormal=f.precio}else p.precio=f.precio}});armarProductos()}catch(e){}}
 async function preciosVivos(){await stockVivo();try{const r=await fetch("/api/precios",{signal:AbortSignal.timeout(2500)});if(!r.ok)return;const g=(await r.json()).gilden;
   if(g&&g.transferencia>0)PRODUCTOS.forEach(p=>{if(p.marca==="Gilden"){p.precio=g.transferencia;p.precioLista=g.tarjeta;p.usdInfo=g}})}catch(e){}}
-preciosVivos().finally(()=>{chrome();gallery();counters();collections();rail();catalog();menuProductos();testimonios();updCart();retornoMP();cursor();magnetic();})
+preciosVivos().finally(()=>{chrome();gallery();counters();collections();rail();catalog();menuProductos();testimonios();updCart();retornoMP();ordenDesdeLink();cursor();magnetic();})
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv").forEach(el=>io.observe(el));const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(".rvi").forEach(x=>x.classList.add("in"));io2.unobserve(e.target)}}),{threshold:.1});io2.observe($("#cols"));}
 addEventListener("load",()=>{setTimeout(()=>{$("#loader").classList.add("done");document.body.classList.add("ready")},900)});
 setTimeout(()=>{$("#loader").classList.add("done");document.body.classList.add("ready")},2500);
