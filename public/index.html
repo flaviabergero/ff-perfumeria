@@ -1119,6 +1119,7 @@ function crearOrden(t){const VM=CK.corr==="Villa María";
     c:{nom:CK.nom,dni:CK.dni,tel:CK.tel,mail:CK.mail||"",vm:VM?1:0,prov:VM?"":CK.prov,loc:CK.loc,suc:VM?"":CK.suc}};
   try{localStorage.setItem("ff_orden",JSON.stringify(o))}catch(e){}
   cart={};save();updCart();closeAll(true);
+  try{fetch("/api/orden",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({o,link:linkOrden(o)})}).catch(()=>{})}catch(e){}
   history.pushState(null,"","#orden="+b64e(o));verOrden(o)}
 function msgComprobante(o){const c=o.c;let m=`¡Hola FF Perfumería! Te envío el comprobante de transferencia.\n\n*Pedido ${o.n}*\n`;
   o.i.forEach(([n,mc,q,pr])=>{m+=`• ${q} × ${n} (${mc}) — ${fmt(pr*q)}\n`});

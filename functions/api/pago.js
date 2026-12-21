@@ -61,6 +61,7 @@ export async function onRequest({ request, env }) {
         : { installments: CUOTAS_MAX },
       statement_descriptor: NOMBRE_TIENDA,
       external_reference: ref + (transferencia ? "-TR" : ""),
+      notification_url: new URL(request.url).origin + "/api/mp-webhook",
       metadata: {
         cliente: p.name, telefono: p.phone, dni: p.dni, email: p.email,
         correo: e.correo, provincia: e.provincia, localidad: e.localidad, sucursal: String(e.sucursal || "").slice(0, 200), cp: e.cp,
