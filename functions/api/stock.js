@@ -8,7 +8,8 @@ const ALIAS = {
   'asad (negro)': 'Asad', 'badee honor and glory': 'Badee Al Oud Honor & Glory', 'badee negro': 'Badee Al Oud for Glory',
   'badee sublime': 'Badee Al Oud Sublime', 'bareq al dahab': 'Bareeq Al Dhahab', 'dynasti': 'Dynasty', 'ebene': 'Ébène',
   'cedrait boise': 'Cedrat Boisé', 'odyssey ba ha más': 'Odyssey Bahamas', 'odyssey homme white': 'Odyssey Homme White Edition',
-  'odyssey mandarín sky': 'Odyssey Mandarin Sky'
+  'odyssey mandarín sky': 'Odyssey Mandarin Sky',
+  'uomo intense (stallion 53)': 'Uomo Intense'
 };
 let cache = null;
 
